@@ -9,50 +9,9 @@ Aplikasi Android yang **menggabungkan dua ide** dalam satu alur:
 
 Ditambah **AI Coach berbasis Google Gemini** yang tahu statistik pemain dan bisa memberi saran, solusi, serta rekomendasi latihan.
 
-> **Seluruh project ada di satu folder.** Clone repository ini, lalu buka folder `ATLAS` hasil clone-nya di Android Studio.
-
 ---
 
-## 1. Cara import ke Android Studio
-
-1. Buka **Android Studio → File → Open**.
-2. Pilih folder **`ATLAS`** hasil clone (isinya `settings.gradle.kts`, `app/`, `gradle/`).
-3. Tunggu *Gradle Sync*. Gradle wrapper 8.9 sudah disertakan.
-4. Siapkan API key (bagian 2 di bawah), lalu **Run**.
-
-Kebutuhan: Android Studio Ladybug+, **JDK 17**, perangkat/emulator Android 8.0+ (minSdk 26).
-Sensor langkah, akselerometer, dan kompas hanya ada di perangkat fisik.
-
----
-
-## 2. Mengisi API key
-
-Edit file `secrets.properties`:
-
-```properties
-MAPS_API_KEY=ISI_KEY_MAPS_KAMU
-GEMINI_API_KEY=ISI_KEY_GEMINI_KAMU
-GEMINI_MODEL=gemini-2.0-flash
-```
-
-File ini **sudah masuk `.gitignore`** sehingga tidak ikut ter-commit. Contoh format ada di `secrets.properties.example`.
-
-Selanjutnya:
-- **Google Cloud Console** → aktifkan *Maps SDK for Android* → batasi key ke package `com.atlas.app` + SHA-1 debug keystore.
-- **Gemini API key**: <https://aistudio.google.com/apikey>
-
-`app/build.gradle.kts` membaca `secrets.properties` (fallback ke environment variable dengan nama yang sama), lalu meneruskannya menjadi `BuildConfig.MAPS_API_KEY`, `BuildConfig.GEMINI_API_KEY`, dan manifest placeholder `MAPS_API_KEY`.
-
-### Build lewat terminal (opsional)
-
-```bash
-chmod +x gradlew
-./gradlew :app:assembleDebug
-```
-
----
-
-## 3. Fitur
+## 1. Fitur
 
 | Layar | Isi |
 |-------|-----|
@@ -77,7 +36,7 @@ Sesi tetap terekam saat aplikasi di background berkat **Foreground Service** ber
 
 ---
 
-## 4. AI Coach (Gemini)
+## 2. AI Coach (Gemini)
 
 - Panggilan REST langsung ke `generativelanguage.googleapis.com` lewat **OkHttp** — tanpa SDK tambahan.
 - System instruction otomatis diisi konteks pemain: level, XP, streak, 5 aktivitas terakhir, misi aktif, jumlah zona dikuasai.
@@ -86,7 +45,7 @@ Sesi tetap terekam saat aplikasi di background berkat **Foreground Service** ber
 
 ---
 
-## 5. Arsitektur
+## 3. Arsitektur
 
 ```
 com.atlas.app
@@ -124,40 +83,3 @@ com.atlas.app
 - Zona direbut bila pemain berada dalam radius 55 m
 
 ---
-
-## 6. Build lewat GitHub Actions (opsional)
-
-Workflow `.github/workflows/build.yml` akan:
-1. build `app-debug.apk`, dan
-2. membuat `atlas-source.zip`.
-
-Keduanya muncul sebagai **artifact** di tab *Actions*. Tambahkan repository secret `MAPS_API_KEY` dan `GEMINI_API_KEY` (Settings → Secrets and variables → Actions) supaya build memakai key milikmu.
-
----
-
-## 7. Presentasi
-
-Slide ada di [`presentasi/slides.html`](presentasi/slides.html) — buka di browser, navigasi pakai tombol panah, dan bisa dicetak jadi PDF (satu slide = satu halaman).
-Outline teks: [`presentasi/slide-outline.md`](presentasi/slide-outline.md).
-
----
-
-## 8. Catatan
-
-- `secrets.properties` berisi placeholder; isi dengan key milikmu sebelum build.
-- API key yang sudah pernah terekspos sebaiknya dirotasi di Cloud Console / AI Studio.
-- Aplikasi meminta izin lokasi, activity recognition, dan notifikasi saat pertama dibuka.
-- Ingin mengganti nama lagi? Ubah `rootProject.name` di `settings.gradle.kts`, `namespace`/`applicationId` di `app/build.gradle.kts`, dan `app_name` di `res/values/strings.xml`.
-
-
----
-
-## 9. Membuat file ZIP
-
-Zip adalah file biner, jadi harus dibuat di komputer (bukan dari HP). Tiga cara, pilih yang paling gampang:
-
-1. **Klik dua kali `buat-zip.bat`** (Windows) atau jalankan `bash buat-zip.sh` (macOS/Linux).
-   Hasilnya `ATLAS.zip` di folder *induk* (satu level di atas folder `ATLAS`).
-2. **Manual:** klik kanan folder `ATLAS` → *Compress* / *Send to → Compressed (zipped) folder*.
-3. **Otomatis lewat GitHub Actions:** workflow `.github/workflows/build.yml` pada repository ini
-   akan menghasilkan `atlas-source.zip` **dan** `app-debug.apk` di tab *Actions*.
