@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ATLAS</string>
+    <string name="notification_channel_tracking">Pelacakan Aktivitas</string>
+    <string name="notification_channel_tracking_desc">Notifikasi saat sesi lari berjalan</string>
+</resources>

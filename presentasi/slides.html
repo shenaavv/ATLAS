@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ATLAS — Slide Presentasi</title>
+<style>
+  :root{
+    --ink:#0B1220; --surface:#141C2B; --surface2:#1B2537; --surface3:#243147;
+    --accent:#12D6A0; --amber:#FFB020; --text:#E9EEF7; --muted:#93A0B5;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--ink);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .deck{height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+  .slide{display:none;width:100%;max-width:1000px;background:var(--surface);
+    border:1px solid var(--surface3);border-radius:24px;padding:44px 48px;min-height:520px}
+  .slide.active{display:block}
+  .eyebrow{color:var(--accent);font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:0 0 10px}
+  h1{font-size:44px;line-height:1.1;margin:0 0 14px}
+  h2{font-size:30px;line-height:1.2;margin:0 0 18px}
+  p,li{font-size:17px;line-height:1.6;color:var(--text)}
+  .muted{color:var(--muted)}
+  ul{margin:0;padding-left:22px}
+  li{margin:8px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+  .card{background:var(--surface2);border-radius:16px;padding:16px 18px}
+  .card h3{margin:0 0 6px;font-size:16px;color:var(--accent)}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+  .tag{display:inline-block;background:var(--surface3);color:var(--text);border-radius:999px;
+    padding:6px 12px;font-size:13px;margin:4px 6px 0 0}
+  .kpi{display:flex;gap:18px;margin-top:22px;flex-wrap:wrap}
+  .kpi div{background:var(--surface2);border-radius:16px;padding:14px 18px;flex:1;min-width:130px}
+  .kpi b{display:block;font-size:24px;color:var(--amber)}
+  .kpi span{font-size:12px;color:var(--muted)}
+  .footer{position:fixed;bottom:18px;left:0;right:0;display:flex;justify-content:center;
+    align-items:center;gap:14px;font-size:13px;color:var(--muted)}
+  button{background:var(--surface2);color:var(--text);border:1px solid var(--surface3);
+    border-radius:10px;padding:8px 14px;font-size:14px;cursor:pointer}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  .dots{display:flex;gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--surface3)}
+  .dot.on{background:var(--accent)}
+  code{background:var(--surface3);padding:2px 7px;border-radius:6px;font-size:14px;color:var(--accent)}
+  @media (max-width:700px){
+    .slide{padding:26px 20px;min-height:auto}
+    h1{font-size:30px} h2{font-size:22px} p,li{font-size:15px}
+    .grid{grid-template-columns:1fr}
+  }
+  @media print{
+    body{background:#fff;color:#000}
+    .slide{display:block!important;page-break-after:always;border:none;background:#fff;color:#000;min-height:auto}
+    .footer{display:none}
+    h1,h2,p,li,.card p,.kpi span,.muted{color:#000}
+    .card{background:#f2f4f8}
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- 1 -->
+  <section class="slide active">
+    <p class="eyebrow">Tugas Akhir • Pemrograman Mobile</p>
+    <h1>ATLAS</h1>
+    <h2 style="color:var(--accent);font-size:22px">Lacak lari seperti Strava. Rebut zona seperti Pokemon GO. Dituntun AI.</h2>
+    <p class="muted" style="letter-spacing:.06em;font-size:14px;margin-top:-6px">
+      <b style="color:var(--text)">A</b>I <b style="color:var(--text)">T</b>racking, <b style="color:var(--text)">L</b>ocation &amp; <b style="color:var(--text)">A</b>dventure <b style="color:var(--text)">S</b>ystem</p>
+    <p class="muted">Aplikasi Android berbasis Kotlin &amp; Jetpack Compose yang menggabungkan pelacakan aktivitas
+    berbasis GPS, mekanik game lokasi (misi &amp; zona rebutan), lima sensor perangkat, dan AI Coach berbasis Google Gemini.</p>
+    <div class="kpi">
+      <div><b>5</b><span>sensor terpasang</span></div>
+      <div><b>6</b><span>layar utama</span></div>
+      <div><b>Gemini</b><span>AI Coach</span></div>
+      <div><b>Maps</b><span>peta &amp; zona</span></div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide">
+    <p class="eyebrow">Masalah &amp; Ide</p>
+    <h2>Dua ide, satu aplikasi</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>1 — Game lokasi (Pokemon GO / GTA)</h3>
+        <p>Ada misi harian, zona yang harus didatangi, reward XP &amp; koin, level dan streak. Berjalan di dunia nyata lewat GPS.</p>
+      </div>
+      <div class="card">
+        <h3>2 — Pelacakan olahraga (Strava)</h3>
+        <p>Rekam rute, jarak, pace, durasi, langkah, dan kalori. Tetap berjalan di background lewat foreground service.</p>
+      </div>
+    </div>
+    <p style="margin-top:22px"><b>Penggabungan:</b> setiap sesi lari menghasilkan jarak, langkah, dan kalori — data itu
+    otomatis mengisi progres misi sekaligus menggerakkan pemain di peta untuk merebut zona. Jadi olahraga terasa seperti main game.</p>
+    <div>
+      <span class="tag">Misi harian</span><span class="tag">Zona rebutan</span>
+      <span class="tag">Level &amp; XP</span><span class="tag">Streak</span>
+      <span class="tag">Rute GPS</span><span class="tag">AI Coach</span>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide">
+    <p class="eyebrow">Fitur Utama</p>
+    <h2>Enam layar, satu alur</h2>
+    <ul>
+      <li><b>Beranda</b> — level, XP, koin, streak, total jarak &amp; langkah, rekomendasi AI harian, ringkasan misi.</li>
+      <li><b>Peta</b> — Google Maps, posisi live, rute sesi berjalan, 6 zona rebutan dengan radius &amp; hadiah.</li>
+      <li><b>Misi</b> — misi harian otomatis (jarak, langkah, sesi, kalori, zona) dengan progres real-time dan klaim hadiah.</li>
+      <li><b>Coach</b> — chatbot AI yang tahu statistik pemain, bisa memberi saran, solusi, dan rekomendasi.</li>
+      <li><b>Sensor</b> — dashboard pembacaan live kelima sensor.</li>
+      <li><b>Riwayat</b> — daftar sesi tersimpan lengkap dengan pace, kalori, dan XP.</li>
+    </ul>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide">
+    <p class="eyebrow">Implementasi Sensor</p>
+    <h2>Lima sumber data sensor</h2>
+    <div class="grid">
+      <div class="card"><h3>GPS — FusedLocationProvider</h3><p>Interval ±2 detik, akurasi tinggi. Menghitung jarak antar titik (haversine) dan menggambar polyline rute.</p></div>
+      <div class="card"><h3>Step Counter</h3><p>Akumulatif sejak boot; selisih terhadap baseline dihitung sebagai langkah sesi.</p></div>
+      <div class="card"><h3>Akselerometer</h3><p>Magnitudo vektor dihitung untuk mendeteksi guncangan &amp; intensitas gerak.</p></div>
+      <div class="card"><h3>Sensor Cahaya</h3><p>Lux dipakai untuk memberi saran waktu &amp; keselamatan saat lari.</p></div>
+      <div class="card"><h3>Rotation Vector (kompas)</h3><p>Azimuth perangkat untuk orientasi peta.</p></div>
+      <div class="card"><h3>Foreground Service</h3><p>Sesi tetap terekam saat aplikasi di background, dengan notifikasi progres.</p></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide">
+    <p class="eyebrow">Arsitektur</p>
+    <h2>MVVM + Room + StateFlow</h2>
+    <ul>
+      <li><b>UI</b> — Jetpack Compose (Material 3), Navigation Compose, 6 tujuan navigasi.</li>
+      <li><b>State</b> — <code>GameViewModel</code> &amp; <code>CoachViewModel</code> mengekspos <code>StateFlow</code>, dibaca lewat <code>collectAsStateWithLifecycle</code>.</li>
+      <li><b>Data</b> — Room: tabel <code>profile</code>, <code>activities</code>, <code>missions</code>, <code>capture_zones</code>; diakses lewat <code>GameRepository</code>.</li>
+      <li><b>Sensor &amp; lokasi</b> — <code>SensorHub</code> dan <code>LocationTracker</code> membungkus callback Android jadi <code>Flow</code>.</li>
+      <li><b>Tracking</b> — <code>TrackingService</code> (foreground) menulis ke <code>TrackingManager</code>, sehingga UI tetap sinkron.</li>
+      <li><b>Keamanan key</b> — API key dibaca dari <code>secrets.properties</code> → <code>BuildConfig</code> &amp; manifest placeholder, tidak masuk repo.</li>
+    </ul>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide">
+    <p class="eyebrow">Nilai Tambah AI</p>
+    <h2>AI Coach dengan Google Gemini</h2>
+    <ul>
+      <li>Integrasi REST <code>generateContent</code> lewat OkHttp — tanpa SDK tambahan.</li>
+      <li>Konteks otomatis: level, XP, streak, 5 aktivitas terakhir, misi aktif, zona yang dikuasai.</li>
+      <li>Bisa ditanya bebas: rencana latihan, kenapa pace turun, zona mana yang harus direbut, tips pemulihan.</li>
+      <li>Riwayat percakapan dijaga agar jawaban tetap nyambung.</li>
+      <li>Ada <b>mode offline</b>: kalau API key kosong atau jaringan mati, aplikasi tetap memberi saran berbasis aturan.</li>
+    </ul>
+    <p class="muted" style="margin-top:14px">Contoh prompt: “Buat rencana latihan hari ini, target jarak dan zona yang sebaiknya saya rebut.”</p>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide">
+    <p class="eyebrow">Alur Pengguna</p>
+    <h2>Dari lari jadi level</h2>
+    <ul>
+      <li>Buka <b>Peta</b> → pilih Lari / Jalan / Sepeda → <b>Mulai merekam</b>.</li>
+      <li>Service berjalan di background; jarak, waktu, pace, langkah, kalori ter-update live.</li>
+      <li>Mendekati zona → zona otomatis direbut, XP &amp; koin masuk, misi “Rebut zona” bertambah.</li>
+      <li>Akhiri sesi → tersimpan di Room, muncul di Riwayat, profil dan level diperbarui.</li>
+      <li>Tanya <b>Coach</b> untuk evaluasi dan rencana berikutnya.</li>
+    </ul>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide">
+    <p class="eyebrow">Menjalankan Project</p>
+    <h2>Setup dalam 3 langkah</h2>
+    <ul>
+      <li><b>1.</b> Isi <code>secrets.properties</code> dengan <code>MAPS_API_KEY</code> dan <code>GEMINI_API_KEY</code>.</li>
+      <li><b>2.</b> Aktifkan <i>Maps SDK for Android</i> di Google Cloud Console dan batasi key ke package <code>com.atlas.app</code>.</li>
+      <li><b>3.</b> Buka folder project di Android Studio → Sync → Run.</li>
+    </ul>
+    <p class="muted" style="margin-top:16px">Butuh: Android Studio Ladybug+, JDK 17, perangkat/emulator Android 8.0+ (minSdk 26).
+    Sensor langkah &amp; kompas butuh perangkat fisik.</p>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide">
+    <p class="eyebrow">Penutup</p>
+    <h2>Cakupan materi yang diimplementasikan</h2>
+    <div>
+      <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span>
+      <span class="tag">Navigation</span><span class="tag">ViewModel + StateFlow</span>
+      <span class="tag">Coroutines</span><span class="tag">Room</span>
+      <span class="tag">Repository</span><span class="tag">Retrofit-style REST (OkHttp)</span>
+      <span class="tag">Google Maps</span><span class="tag">Fused Location</span>
+      <span class="tag">Sensor Manager</span><span class="tag">Foreground Service</span>
+      <span class="tag">Notification</span><span class="tag">Runtime Permission</span>
+      <span class="tag">BuildConfig &amp; secrets</span><span class="tag">AI / LLM API</span>
+    </div>
+    <p style="margin-top:24px;font-size:20px"><b style="color:var(--accent)">ATLAS</b> — olahraga yang terasa seperti game, dengan pelatih AI di sakumu.</p>
+  </section>
+
+</div>
+
+<div class="footer">
+  <button id="prev">← Sebelumnya</button>
+  <div class="dots" id="dots"></div>
+  <span id="counter">1 / 9</span>
+  <button id="next">Berikutnya →</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let index = 0;
+  const dots = document.getElementById('dots');
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' on' : '');
+    dots.appendChild(d);
+  });
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === index));
+    Array.from(dots.children).forEach((d, i) => d.classList.toggle('on', i === index));
+    document.getElementById('counter').textContent = (index + 1) + ' / ' + slides.length;
+  }
+  function go(step) {
+    index = Math.min(slides.length - 1, Math.max(0, index + step));
+    render();
+  }
+  document.getElementById('next').onclick = () => go(1);
+  document.getElementById('prev').onclick = () => go(-1);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+    if (e.key === 'Home') { index = 0; render(); }
+    if (e.key === 'End') { index = slides.length - 1; render(); }
+  });
+  render();
+</script>
+</body>
+</html>
