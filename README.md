@@ -9,14 +9,14 @@ Aplikasi Android yang **menggabungkan dua ide** dalam satu alur:
 
 Ditambah **AI Coach berbasis Google Gemini** yang tahu statistik pemain dan bisa memberi saran, solusi, serta rekomendasi latihan.
 
-> **Seluruh project ada di dalam satu folder `ATLAS/` ini.** Buka folder `ATLAS` di Android Studio — jangan folder di atasnya.
+> **Seluruh project ada di satu folder.** Clone repository ini, lalu buka folder `ATLAS` hasil clone-nya di Android Studio.
 
 ---
 
 ## 1. Cara import ke Android Studio
 
 1. Buka **Android Studio → File → Open**.
-2. Pilih folder **`ATLAS`** (bukan folder induknya).
+2. Pilih folder **`ATLAS`** hasil clone (isinya `settings.gradle.kts`, `app/`, `gradle/`).
 3. Tunggu *Gradle Sync*. Gradle wrapper 8.9 sudah disertakan.
 4. Siapkan API key (bagian 2 di bawah), lalu **Run**.
 
@@ -125,7 +125,7 @@ Workflow `.github/workflows/build.yml` akan:
 1. build `app-debug.apk`, dan
 2. membuat `atlas-source.zip`.
 
-Keduanya muncul sebagai **artifact** di tab *Actions*. Tambahkan repository secret `MAPS_API_KEY` dan `GEMINI_API_KEY`. Workflow ini hanya jalan kalau folder `ATLAS` dijadikan root repository GitHub.
+Keduanya muncul sebagai **artifact** di tab *Actions*. Tambahkan repository secret `MAPS_API_KEY` dan `GEMINI_API_KEY` (Settings → Secrets and variables → Actions) supaya build memakai key milikmu.
 
 ---
 
@@ -153,6 +153,5 @@ Zip adalah file biner, jadi harus dibuat di komputer (bukan dari HP). Tiga cara,
 1. **Klik dua kali `buat-zip.bat`** (Windows) atau jalankan `bash buat-zip.sh` (macOS/Linux).
    Hasilnya `ATLAS.zip` di folder *induk* (satu level di atas folder `ATLAS`).
 2. **Manual:** klik kanan folder `ATLAS` → *Compress* / *Send to → Compressed (zipped) folder*.
-3. **Otomatis lewat GitHub Actions:** unggah folder ini sebagai repository GitHub, lalu workflow
-   `.github/workflows/build.yml` akan menghasilkan `atlas-source.zip` **dan** `app-debug.apk`
-   di tab *Actions*.
+3. **Otomatis lewat GitHub Actions:** workflow `.github/workflows/build.yml` pada repository ini
+   akan menghasilkan `atlas-source.zip` **dan** `app-debug.apk` di tab *Actions*.
