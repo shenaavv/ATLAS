@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="atlas_bg">#0B1220</color>
+    <color name="atlas_surface">#141C2B</color>
+    <color name="atlas_surface2">#1B2537</color>
+    <color name="atlas_surface3">#243147</color>
     <color name="atlas_accent">#12D6A0</color>
+    <color name="atlas_accent_dim">#0E9C76</color>
+    <color name="atlas_amber">#FFB020</color>
+    <color name="atlas_danger">#FF5C6C</color>
+    <color name="atlas_text">#E9EEF7</color>
+    <color name="atlas_muted">#93A0B5</color>
+    <color name="atlas_accent_15">#2612D6A0</color>
 </resources>

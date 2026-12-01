@@ -90,25 +90,31 @@ Sesi tetap terekam saat aplikasi di background berkat **Foreground Service** ber
 
 ```
 com.atlas.app
-├── MainActivity.kt              # entry point + runtime permission
-├── AtlasApp.kt                  # Application + container (DB, repository, coach, sensors)
-├── data/                        # Room: entities, DAO, database, GameRepository (aturan game)
-├── sensors/                     # SensorHub (callbackFlow) + LocationTracker (GPS)
-├── tracking/                    # TrackingManager (state), TrackingService (foreground), Notifications
-├── ai/                          # GeminiClient (REST) + AiCoach (konteks & fallback)
+├── MainActivity.java            # satu Activity + BottomNavigationView (6 tab)
+├── AtlasApp.java                # Application + container (DB, repository, coach, sensors)
+├── data/                        # Room: entity, DAO, database, GameRepository (aturan game)
+├── sensors/                     # SensorHub (SensorManager) + LocationTracker (GPS)
+├── tracking/                    # TrackingState, TrackingManager, TrackingService, Notifications
+├── ai/                          # GeminiClient (REST OkHttp) + AiCoach (konteks & fallback)
 ├── ui/
-│   ├── AtlasRoot.kt             # Scaffold + NavigationBar + NavHost
-│   ├── ViewModels.kt            # GameViewModel, CoachViewModel
-│   ├── components/Widgets.kt
-│   ├── screens/                 # Home, Map, Missions, Coach, Sensors, History
-│   └── theme/
+│   ├── GameViewModel.java       # state pemain, misi, zona, lokasi, rekomendasi AI
+│   ├── CoachViewModel.java      # daftar pesan chat
+│   ├── HomeFragment.java        # Beranda
+│   ├── MapFragment.java         # Peta + kontrol sesi (SupportMapFragment)
+│   ├── MissionsFragment.java    # Misi
+│   ├── CoachFragment.java       # Chat AI
+│   ├── SensorsFragment.java     # Dashboard 5 sensor
+│   ├── HistoryFragment.java     # Riwayat
+│   └── adapter/                 # MissionAdapter, HistoryAdapter, ChatAdapter
 └── util/                        # Geo (haversine), Fmt (format angka/waktu)
 ```
 
-- **MVVM**: ViewModel mengekspos `StateFlow`, UI memakai `collectAsStateWithLifecycle`.
-- **Room**: tabel `profile`, `activities`, `missions`, `capture_zones` (database `atlas.db`).
-- **Repository**: satu sumber aturan XP, level, streak, misi, dan penangkapan zona.
-- **Service ↔ UI**: `TrackingManager` (object dengan `StateFlow`) menyatukan keduanya.
+- **Java + XML layout**: Material Components (`MaterialCardView`, `MaterialButton`, `BottomNavigationView`), RecyclerView, View system. Tanpa Kotlin, tanpa Jetpack Compose.
+- **MVVM**: `GameViewModel`/`CoachViewModel` (AndroidViewModel) mengekspos `LiveData`; Fragment mengamati lewat `observe(getViewLifecycleOwner(), ...)`.
+- **Room**: tabel `profile`, `activities`, `missions`, `capture_zones` (database `atlas.db`), memakai `annotationProcessor` Room compiler karena Java.
+- **Repository**: satu sumber aturan XP, level, streak, misi, dan penangkapan zona; semua tulis dijalankan di satu thread background (`ExecutorService`).
+- **Service ↔ UI**: `TrackingManager` (singleton dengan `MutableLiveData`) menyatukan foreground service dan layar peta.
+- **AI**: `GeminiClient` memakai OkHttp `enqueue` + `org.json`, hasil dikirim balik lewat callback ke main thread.
 
 ### Rumus game
 - Level = `1 + XP / 500`

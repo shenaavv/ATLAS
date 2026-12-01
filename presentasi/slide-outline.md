@@ -7,7 +7,7 @@
 ## Slide 1 — Judul
 **ATLAS**
 Lacak lari seperti Strava. Rebut zona seperti Pokemon GO. Dituntun AI.
-- Android • Kotlin • Jetpack Compose • Google Maps • Gemini
+- Android • Java • XML Layout (Material Components) • Google Maps • Gemini
 
 ## Slide 2 — Dua ide, satu aplikasi
 - **Ide 1 (game lokasi):** misi harian, zona rebutan, level, XP, koin, streak.
@@ -22,7 +22,7 @@ Lacak lari seperti Strava. Rebut zona seperti Pokemon GO. Dituntun AI.
 - Foreground Service menjaga perekaman saat aplikasi di background.
 
 ## Slide 5 — Arsitektur
-- MVVM + StateFlow, Room (4 tabel), Repository, Navigation Compose.
+- MVVM + LiveData, Room (4 tabel), Repository, satu Activity + 6 Fragment.
 - `TrackingManager` menyatukan service dan UI.
 - API key aman lewat `secrets.properties` → BuildConfig.
 
@@ -38,4 +38,4 @@ Lacak lari seperti Strava. Rebut zona seperti Pokemon GO. Dituntun AI.
 - Isi `secrets.properties`, aktifkan Maps SDK, buka di Android Studio, Run.
 
 ## Slide 9 — Penutup
-- Cakupan materi: Kotlin, Compose, Navigation, ViewModel, Coroutines, Room, Repository, REST, Maps, Location, Sensor, Service, Notification, Permission, BuildConfig, AI.
+- Cakupan materi: Java, XML Layout, Fragment, ViewModel, LiveData, ExecutorService, Room, Repository, REST, Maps, Location, Sensor, Service, Notification, Permission, BuildConfig, AI.

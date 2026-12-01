@@ -1,8 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.ATLAS" parent="android:Theme.Material.NoActionBar">
-        <item name="android:statusBarColor">#0B1220</item>
-        <item name="android:navigationBarColor">#0B1220</item>
-        <item name="android:windowBackground">#0B1220</item>
+    <style name="Theme.ATLAS" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/atlas_accent</item>
+        <item name="colorOnPrimary">@color/atlas_bg</item>
+        <item name="colorPrimaryContainer">@color/atlas_accent_dim</item>
+        <item name="colorOnPrimaryContainer">@color/atlas_bg</item>
+        <item name="colorSecondary">@color/atlas_amber</item>
+        <item name="colorOnSecondary">@color/atlas_bg</item>
+        <item name="android:colorBackground">@color/atlas_bg</item>
+        <item name="colorSurface">@color/atlas_surface</item>
+        <item name="colorOnSurface">@color/atlas_text</item>
+        <item name="colorSurfaceVariant">@color/atlas_surface2</item>
+        <item name="colorOnSurfaceVariant">@color/atlas_muted</item>
+        <item name="colorError">@color/atlas_danger</item>
+        <item name="android:statusBarColor">@color/atlas_bg</item>
+        <item name="android:navigationBarColor">@color/atlas_bg</item>
+        <item name="android:windowBackground">@color/atlas_bg</item>
+    </style>
+
+    <style name="AtlasCard" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/atlas_surface2</item>
+        <item name="cardCornerRadius">18dp</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+    <style name="AtlasTitle">
+        <item name="android:textColor">@color/atlas_text</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="AtlasLabel">
+        <item name="android:textColor">@color/atlas_muted</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="AtlasValue">
+        <item name="android:textColor">@color/atlas_accent</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="AtlasButton" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/atlas_accent</item>
+        <item name="android:textColor">@color/atlas_bg</item>
+        <item name="android:textStyle">bold</item>
     </style>
 </resources>

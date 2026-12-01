@@ -66,7 +66,7 @@
     <h2 style="color:var(--accent);font-size:22px">Lacak lari seperti Strava. Rebut zona seperti Pokemon GO. Dituntun AI.</h2>
     <p class="muted" style="letter-spacing:.06em;font-size:14px;margin-top:-6px">
       <b style="color:var(--text)">A</b>I <b style="color:var(--text)">T</b>racking, <b style="color:var(--text)">L</b>ocation &amp; <b style="color:var(--text)">A</b>dventure <b style="color:var(--text)">S</b>ystem</p>
-    <p class="muted">Aplikasi Android berbasis Kotlin &amp; Jetpack Compose yang menggabungkan pelacakan aktivitas
+    <p class="muted">Aplikasi Android berbasis Java &amp; XML layout (Material Components) yang menggabungkan pelacakan aktivitas
     berbasis GPS, mekanik game lokasi (misi &amp; zona rebutan), lima sensor perangkat, dan AI Coach berbasis Google Gemini.</p>
     <div class="kpi">
       <div><b>5</b><span>sensor terpasang</span></div>
@@ -132,7 +132,7 @@
     <p class="eyebrow">Arsitektur</p>
     <h2>MVVM + Room + StateFlow</h2>
     <ul>
-      <li><b>UI</b> — Jetpack Compose (Material 3), Navigation Compose, 6 tujuan navigasi.</li>
+      <li><b>UI</b> — Java + XML layout (Material Components), BottomNavigationView dengan 6 Fragment.</li>
       <li><b>State</b> — <code>GameViewModel</code> &amp; <code>CoachViewModel</code> mengekspos <code>StateFlow</code>, dibaca lewat <code>collectAsStateWithLifecycle</code>.</li>
       <li><b>Data</b> — Room: tabel <code>profile</code>, <code>activities</code>, <code>missions</code>, <code>capture_zones</code>; diakses lewat <code>GameRepository</code>.</li>
       <li><b>Sensor &amp; lokasi</b> — <code>SensorHub</code> dan <code>LocationTracker</code> membungkus callback Android jadi <code>Flow</code>.</li>
@@ -186,9 +186,9 @@
     <p class="eyebrow">Penutup</p>
     <h2>Cakupan materi yang diimplementasikan</h2>
     <div>
-      <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span>
-      <span class="tag">Navigation</span><span class="tag">ViewModel + StateFlow</span>
-      <span class="tag">Coroutines</span><span class="tag">Room</span>
+      <span class="tag">Java</span><span class="tag">XML Layout</span>
+      <span class="tag">Fragment</span><span class="tag">ViewModel + LiveData</span>
+      <span class="tag">ExecutorService</span><span class="tag">Room</span>
       <span class="tag">Repository</span><span class="tag">Retrofit-style REST (OkHttp)</span>
       <span class="tag">Google Maps</span><span class="tag">Fused Location</span>
       <span class="tag">Sensor Manager</span><span class="tag">Foreground Service</span>
